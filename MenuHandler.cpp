@@ -1,5 +1,6 @@
 #include "MenuHandler.h"
 #include <iostream>
+#include <sstream>
 
 void MenuHandler::showTitle() {
     std::cout << "----FLAMINGO CLIENT----\n";
@@ -19,12 +20,18 @@ void MenuHandler::showMenu() {
 
 void MenuHandler::run() {
     int choice = 0;
+    std::string input;
     while(choice != 6) {
         showTitle();
         showMenu();
         std::cout << "Choice [1-6]: ";
-        std::cin >> choice;
-        std::cin.ignore();
+        std::getline(std::cin, input);
+
+        std::stringstream ss(input);
+        if(!(ss >> choice) || choice < 1 || choice > 6) {
+            std::cout << "Invalid choice! Enter a number between 1 and 6.\n\n";
+            continue;
+        }
 
         switch(choice) {
             case 1:
@@ -45,8 +52,6 @@ void MenuHandler::run() {
             case 6:
                 std::cout << "Quitting...\n";
                 break;
-            default:
-                std::cout << "Invalid choice!\n";
         }
         std::cout << "\n";
     }
