@@ -59,9 +59,7 @@ std::string SocketHandler::receive() {
     if(connected) {
         do {
             bytes = ::recv(s, buffer, sizeof(buffer), 0);
-            if(bytes > 0) {
-                result.append(buffer, bytes);
-            }
+            if(bytes > 0) result.append(buffer, bytes);
         } while(bytes == sizeof(buffer));
     }
     return result;

@@ -34,24 +34,12 @@ void MenuHandler::run() {
         }
 
         switch(choice) {
-            case 1:
-                api.connect("127.0.0.1", 65438);
-                break;
-            case 2:
-                api.disconnect();
-                break;
-            case 3:
-                api.addProduct();
-                break;
-            case 4:
-                api.removeProduct();
-                break;
-            case 5:
-                api.getList();
-                break;
-            case 6:
-                std::cout << "Quitting...\n";
-                break;
+            case 1: api.connect("127.0.0.1", 65438); break;
+            case 2: api.disconnect(); break;
+            case 3: api.addProduct(); break;
+            case 4: api.removeProduct(); break;
+            case 5: api.getList(); break;
+            case 6: std::cout << "Quitting...\n"; break;
         }
         std::cout << "\n";
     }

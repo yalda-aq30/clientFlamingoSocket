@@ -4,6 +4,7 @@
 class MenuHandler {
 private:
     FlamingoApi api;
+
 public:
     void showTitle();
     void showMenu();
